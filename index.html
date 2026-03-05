@@ -17,12 +17,33 @@
   --text:#D8E8F5;--muted:#4A607A;
   --fd:'Orbitron',monospace;--fb:'Rajdhani',sans-serif;--fm:'Share Tech Mono',monospace;
 }
+
+/* ── CUSTOM CURSOR ── */
+*{cursor:none!important}
+#cursor{
+  position:fixed;width:20px;height:20px;
+  pointer-events:none;z-index:99999;
+  transition:transform .1s ease,opacity .15s ease;
+}
+#cursor svg{width:100%;height:100%}
+#cursor-trail{
+  position:fixed;width:8px;height:8px;border-radius:50%;
+  background:var(--g);opacity:.4;
+  pointer-events:none;z-index:99998;
+  transition:left .08s ease,top .08s ease;
+  box-shadow:0 0 6px var(--g);
+}
+body:has(.tinput:focus) #cursor,
+body:has(.ifield:focus) #cursor{transform:scale(1.3)}
+
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--fb);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
 body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,255,200,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,200,0.025) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0;}
 body::after{content:'';position:fixed;top:20%;left:50%;transform:translate(-50%,-50%);width:800px;height:400px;background:radial-gradient(ellipse,rgba(0,200,255,0.04) 0%,transparent 70%);pointer-events:none;z-index:0;}
+
 .wrap{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:0 16px}
-/* HEADER */
+
+/* ── HEADER ── */
 header{padding:18px 0 14px;border-bottom:1px solid var(--border);position:relative;z-index:1;}
 header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--g),var(--gold),var(--g2),transparent);animation:hScan 4s ease-in-out infinite;}
 @keyframes hScan{0%,100%{opacity:.3}50%{opacity:1}}
@@ -31,18 +52,18 @@ header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px
 .logo-main{font-family:var(--fd);font-size:clamp(16px,3.5vw,28px);font-weight:900;letter-spacing:3px;line-height:1;background:linear-gradient(120deg,var(--g),var(--gold),var(--g2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 16px rgba(0,255,200,0.4));}
 .logo-sub{font-family:var(--fd);font-size:clamp(7px,1.2vw,9px);color:var(--gold);letter-spacing:5px;opacity:.7;text-transform:uppercase;}
 .hcontrols{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.lsel{background:var(--bg3);border:1px solid var(--border);color:var(--g);font-family:var(--fb);font-size:12px;padding:7px 12px;border-radius:6px;cursor:pointer;outline:none;transition:.3s;}
-.lsel:hover{border-color:var(--g);box-shadow:0 0 10px rgba(0,255,200,.2)}
+.lsel{background:var(--bg3);border:1px solid var(--border);color:var(--g);font-family:var(--fb);font-size:12px;padding:7px 12px;border-radius:6px;outline:none;transition:.3s;}
 .lsel option{background:#0A1020}
 .pbadge{display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:5px 12px;}
 .pdot{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 6px var(--g);animation:blink2 2s infinite}
 @keyframes blink2{0%,100%{opacity:1}50%{opacity:.3}}
 .pname{font-family:var(--fm);font-size:12px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* BUTTONS */
-.btn{font-family:var(--fd);font-size:10px;font-weight:700;letter-spacing:2px;padding:9px 18px;border-radius:6px;border:none;cursor:pointer;transition:all .25s;text-transform:uppercase;position:relative;overflow:hidden;white-space:nowrap;}
+
+/* ── BUTTONS ── */
+.btn{font-family:var(--fd);font-size:10px;font-weight:700;letter-spacing:2px;padding:9px 18px;border-radius:6px;border:none;transition:all .25s;text-transform:uppercase;position:relative;overflow:hidden;white-space:nowrap;}
 .btn::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transition:left .4s;}
 .btn:hover::after{left:100%}
-.btn:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
+.btn:disabled{opacity:.35;pointer-events:none}
 .btn:hover:not(:disabled){transform:translateY(-1px)}
 .btn-c{background:linear-gradient(135deg,#00BBBB,#007799);color:#fff;box-shadow:0 0 16px rgba(0,200,200,.25)}
 .btn-c:hover:not(:disabled){box-shadow:0 0 28px rgba(0,255,255,.5)}
@@ -52,7 +73,8 @@ header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px
 .btn-red:hover:not(:disabled){box-shadow:0 0 28px rgba(255,50,80,.4)}
 .btn-ghost{background:transparent;color:var(--g);border:1px solid var(--g)}
 .btn-ghost:hover:not(:disabled){background:rgba(0,255,200,.08);box-shadow:0 0 12px rgba(0,255,200,.2)}
-/* MODALS */
+
+/* ── MODALS ── */
 .overlay{position:fixed;inset:0;background:rgba(4,6,15,.96);z-index:1000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(12px);padding:16px;}
 .modal{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:36px 32px;width:100%;max-width:480px;position:relative;box-shadow:0 0 60px rgba(0,200,255,.08);}
 .modal::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--g),var(--gold),var(--g2),transparent);border-radius:16px 16px 0 0;}
@@ -64,31 +86,35 @@ header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px
 .ifield:focus{border-color:var(--g);box-shadow:0 0 14px rgba(0,255,200,.15);background:rgba(0,255,200,.03)}
 .ifield::placeholder{color:var(--muted)}
 .avpick{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.avopt{font-size:24px;padding:6px 8px;border-radius:8px;border:2px solid transparent;cursor:pointer;transition:.2s;background:rgba(255,255,255,.03);}
+.avopt{font-size:24px;padding:6px 8px;border-radius:8px;border:2px solid transparent;transition:.2s;background:rgba(255,255,255,.03);}
 .avopt:hover,.avopt.sel{border-color:var(--gold);background:rgba(255,215,0,.1)}
-/* MAIN */
+
+/* ── MAIN ── */
 main{padding:20px 0;position:relative;z-index:1}
 .sfeed{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:16px;max-height:80px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
 .sitem{font-family:var(--fm);font-size:10px;color:var(--muted);padding:2px 0;line-height:1.5}
 .sitem .hl{color:var(--g)}.sitem .gd{color:var(--gold)}.sitem .rd{color:var(--red)}
-/* HOME */
+
+/* ── HOME ── */
 #homeSection{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
 @media(max-width:640px){#homeSection{grid-template-columns:1fr}}
 .rcard{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;}
 .rcard h3{font-family:var(--fd);font-size:12px;letter-spacing:3px;color:var(--gold);margin-bottom:2px}
 .rcard p{font-size:12px;color:var(--muted);line-height:1.5}
-/* RACE */
+
+/* ── RACE AREA ── */
 #raceArea{display:none}
 .race-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
 .stitle{font-family:var(--fd);font-size:clamp(13px,2vw,18px);color:var(--gold);letter-spacing:3px}
 .rinfo{font-family:var(--fm);font-size:11px;color:var(--muted);margin-top:3px}
 .race-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .rstatus{font-family:var(--fd);font-size:10px;letter-spacing:3px;color:var(--muted);padding:6px 14px;border:1px solid var(--border2);border-radius:20px;transition:.3s}
-/* LOBBY */
+
+/* ── LOBBY ── */
 .lobby{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px;}
 .lhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
 .lhead-title{font-family:var(--fd);font-size:11px;letter-spacing:3px;color:var(--gold)}
-.code-badge{font-family:var(--fm);font-size:11px;color:var(--g);background:rgba(0,255,200,.07);border:1px solid rgba(0,255,200,.2);border-radius:6px;padding:4px 12px;cursor:pointer;transition:.2s;}
+.code-badge{font-family:var(--fm);font-size:11px;color:var(--g);background:rgba(0,255,200,.07);border:1px solid rgba(0,255,200,.2);border-radius:6px;padding:4px 12px;transition:.2s;}
 .code-badge:hover{background:rgba(0,255,200,.14)}
 .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
 .pcard{background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;transition:.3s;}
@@ -100,20 +126,106 @@ main{padding:20px 0;position:relative;z-index:1}
 .pinfo-name{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pinfo-status{font-size:9px;letter-spacing:1px;margin-top:2px}
 .s-ready{color:#00FF88}.s-wait{color:var(--muted)}.s-host{color:var(--gold)}
-/* TRACK */
-.track-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px;}
-.twrap-title{font-family:var(--fd);font-size:10px;letter-spacing:4px;color:var(--muted);margin-bottom:14px}
-.track{position:relative;height:48px;margin:6px 0;display:flex;align-items:center}
-.tbg{position:absolute;left:0;right:0;height:100%;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);border-radius:8px;overflow:hidden;}
-.tlines{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,transparent,transparent 46px,rgba(255,255,255,.03) 46px,rgba(255,255,255,.03) 48px);}
-.tfill{position:absolute;left:0;height:100%;border-radius:8px;transition:width .25s ease;opacity:.5}
-.tcar{position:absolute;font-size:22px;line-height:1;transition:left .25s ease;z-index:2;transform:translateX(-50%);filter:drop-shadow(0 0 6px currentColor);user-select:none;}
-.tcar.mine{filter:drop-shadow(0 0 10px var(--gold)) drop-shadow(0 0 4px var(--gold))}
-.tfinish{position:absolute;right:0;top:0;bottom:0;width:4px;z-index:2;background:repeating-linear-gradient(180deg,#fff 0,#fff 5px,#000 5px,#000 10px);border-radius:0 8px 8px 0;}
-.tpinfo{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:3;background:rgba(4,6,15,.85);padding:3px 9px;border-radius:20px;border:1px solid rgba(255,255,255,.05);display:flex;align-items:center;gap:6px;}
+
+/* ── RACE TRACK ── */
+.track-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px;overflow:hidden;}
+.twrap-title{font-family:var(--fd);font-size:10px;letter-spacing:4px;color:var(--muted);margin-bottom:16px}
+
+/* Road/asphalt track */
+.track{
+  position:relative;height:56px;margin:8px 0;
+  display:flex;align-items:center;
+}
+.tbg{
+  position:absolute;left:0;right:0;height:100%;
+  background:linear-gradient(180deg,#0c1220 0%,#111827 50%,#0c1220 100%);
+  border:1px solid rgba(255,255,255,.04);border-radius:10px;overflow:hidden;
+}
+/* Road texture */
+.tbg::before{
+  content:'';position:absolute;inset:0;
+  background-image:repeating-linear-gradient(90deg,transparent,transparent 58px,rgba(255,255,255,.04) 58px,rgba(255,255,255,.04) 60px);
+}
+/* Center dashed line */
+.tbg::after{
+  content:'';position:absolute;top:50%;left:0;right:0;height:2px;
+  transform:translateY(-50%);
+  background:repeating-linear-gradient(90deg,transparent,transparent 14px,rgba(255,255,255,.08) 14px,rgba(255,255,255,.08) 24px);
+}
+/* Progress fill glow */
+.tfill{
+  position:absolute;left:0;height:100%;border-radius:10px;
+  transition:width .3s cubic-bezier(.4,0,.2,1);
+  opacity:.18;
+}
+/* Finish line */
+.tfinish{
+  position:absolute;right:0;top:0;bottom:0;width:6px;z-index:3;
+  background:repeating-linear-gradient(180deg,#fff 0,#fff 6px,#1a1a1a 6px,#1a1a1a 12px);
+  border-radius:0 10px 10px 0;
+  box-shadow:-2px 0 8px rgba(255,255,255,.3);
+}
+/* FLAG on finish */
+.tfinish::before{
+  content:'🏁';
+  position:absolute;top:-20px;left:50%;transform:translateX(-50%);
+  font-size:14px;
+}
+/* THE CAR */
+.tcar{
+  position:absolute;
+  font-size:26px;line-height:1;
+  z-index:4;
+  transform:translateX(-50%);
+  transition:left .35s cubic-bezier(.34,1.56,.64,1);
+  user-select:none;
+  will-change:left;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));
+}
+.tcar.mine{
+  filter:drop-shadow(0 0 12px var(--gold)) drop-shadow(0 0 4px var(--gold));
+  transition:left .35s cubic-bezier(.34,1.56,.64,1);
+}
+/* exhaust particle */
+.exhaust{
+  position:absolute;font-size:10px;z-index:3;pointer-events:none;
+  animation:exhaust .6s ease-out forwards;transform-origin:center;
+}
+@keyframes exhaust{
+  0%{opacity:.8;transform:translateX(0) scale(1)}
+  100%{opacity:0;transform:translateX(-20px) scale(.4)}
+}
+/* FINISHED car at finish line celebration */
+.tcar.finished{
+  animation:celebrate .6s ease-in-out;
+}
+@keyframes celebrate{
+  0%,100%{transform:translateX(-50%) scale(1)}
+  30%{transform:translateX(-50%) scale(1.4) rotate(-10deg)}
+  60%{transform:translateX(-50%) scale(1.2) rotate(5deg)}
+}
+/* car speed lines */
+.speed-line{
+  position:absolute;height:2px;border-radius:1px;
+  animation:speedLine .4s ease-out forwards;
+  pointer-events:none;z-index:3;
+}
+@keyframes speedLine{
+  0%{opacity:.6;transform:scaleX(1)}
+  100%{opacity:0;transform:scaleX(0) translateX(-100%)}
+}
+
+/* Player info inside track */
+.tpinfo{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  z-index:5;background:rgba(4,6,15,.88);padding:3px 10px;border-radius:20px;
+  border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:6px;
+}
 .tpname{font-family:var(--fm);font-size:10px;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .twpm{font-family:var(--fd);font-size:10px;color:var(--gold);font-weight:700}
-/* STATS */
+.tprog{font-family:var(--fd);font-size:9px;color:var(--muted)}
+
+/* ── STATS ── */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 @media(max-width:500px){.stats{grid-template-columns:repeat(2,1fr)}}
 .stat{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;text-align:center;position:relative;overflow:hidden;}
@@ -128,30 +240,67 @@ main{padding:20px 0;position:relative;z-index:1}
 .stat.tim .stat-v{color:var(--red);text-shadow:0 0 16px rgba(255,50,80,.4)}
 .stat.pos .stat-v{color:var(--purple);text-shadow:0 0 16px rgba(187,102,255,.4)}
 .stat-l{font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
-.pbar-wrap{height:3px;background:rgba(255,255,255,.04);border-radius:2px;margin-bottom:12px}
-.pbar{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--g),var(--g2));box-shadow:0 0 6px var(--g);transition:width .25s}
-/* TYPING */
+.pbar-wrap{height:4px;background:rgba(255,255,255,.04);border-radius:2px;margin-bottom:12px;overflow:hidden}
+.pbar{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--g),var(--g2));box-shadow:0 0 8px var(--g);transition:width .3s}
+
+/* ── TYPING SECTION ── */
 .typing-sec{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:16px;transition:.3s;}
 .typing-sec.active{border-color:rgba(0,255,200,.4);box-shadow:0 0 24px rgba(0,255,200,.07)}
 .typing-sec.err{border-color:var(--red);animation:shake .25s ease;box-shadow:0 0 24px rgba(255,50,80,.15)}
 @keyframes shake{0%,100%{transform:translateX(0)}30%{transform:translateX(-5px)}70%{transform:translateX(5px)}}
-.tdisplay{font-family:var(--fm);font-size:clamp(13px,1.8vw,17px);line-height:1.9;margin-bottom:16px;min-height:72px;word-break:break-word;}
-.ch{transition:all .04s;border-radius:2px}
+
+/* Word-based text display */
+.tdisplay{
+  font-family:var(--fm);font-size:clamp(14px,1.8vw,18px);
+  line-height:2;margin-bottom:16px;min-height:60px;
+  word-break:break-word;letter-spacing:.3px;
+}
+/* Word spans */
+.word{
+  display:inline-block;
+  margin-right:.4em;
+  border-radius:4px;
+  padding:0 2px;
+  transition:all .15s;
+  position:relative;
+}
+.word.done{color:#00FF88}
+.word.wrong{color:var(--red);background:rgba(255,50,80,.1);text-decoration:underline wavy var(--red)}
+.word.active{
+  color:var(--gold);
+  background:rgba(255,215,0,.08);
+  box-shadow:0 0 0 1px rgba(255,215,0,.25);
+}
+.word.pending{color:var(--muted)}
+
+/* Characters inside active word */
+.ch{border-radius:1px;transition:color .04s}
 .ch.ok{color:#00FF88}
-.ch.bad{color:var(--red);background:rgba(255,50,80,.12);text-decoration:underline wavy var(--red)}
-.ch.cur{color:var(--gold);background:rgba(255,215,0,.12);border-bottom:2px solid var(--gold);animation:blink3 .7s infinite}
-@keyframes blink3{0%,100%{background:rgba(255,215,0,.12)}50%{background:rgba(255,215,0,.03)}}
-.ch.un{color:var(--muted)}
-.tinput{width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);color:var(--text);font-family:var(--fm);font-size:15px;padding:12px 16px;border-radius:9px;outline:none;resize:none;transition:.3s;height:54px;}
+.ch.bad{color:var(--red);background:rgba(255,50,80,.15)}
+.ch.cur{
+  color:var(--gold);
+  border-bottom:2px solid var(--gold);
+  animation:blink3 .7s infinite;
+}
+@keyframes blink3{0%,100%{border-color:var(--gold)}50%{border-color:transparent}}
+.ch.un{color:rgba(255,215,0,.5)}
+
+.tinput{
+  width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);
+  color:var(--text);font-family:var(--fm);font-size:15px;
+  padding:12px 16px;border-radius:9px;outline:none;resize:none;transition:.3s;height:54px;
+}
 .tinput:focus{border-color:var(--g);box-shadow:0 0 16px rgba(0,255,200,.12);background:rgba(0,255,200,.025)}
-.tinput:disabled{opacity:.35;cursor:not-allowed}
-/* COUNTDOWN */
+.tinput:disabled{opacity:.35}
+
+/* ── COUNTDOWN ── */
 #cdOverlay{position:fixed;inset:0;background:rgba(4,6,15,.94);z-index:900;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;backdrop-filter:blur(8px);}
 #cdOverlay.show{display:flex}
 .cdn{font-family:var(--fd);font-size:clamp(80px,18vw,160px);font-weight:900;color:var(--gold);line-height:1;text-shadow:0 0 50px rgba(255,215,0,.7),0 0 100px rgba(255,215,0,.3);animation:pop .9s cubic-bezier(.175,.885,.32,1.275);}
 @keyframes pop{0%{transform:scale(2.2);opacity:0}60%{transform:scale(.92)}100%{transform:scale(1);opacity:1}}
 .cdl{font-family:var(--fd);font-size:12px;letter-spacing:8px;color:var(--g)}
-/* RESULT */
+
+/* ── RESULT ── */
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
 @media(max-width:400px){.rgrid{grid-template-columns:1fr}}
 .rstat{background:rgba(255,255,255,.03);border:1px solid var(--border2);border-radius:10px;padding:12px;text-align:center}
@@ -166,31 +315,49 @@ main{padding:20px 0;position:relative;z-index:1}
 .r1 .lbrank{color:var(--gold)}.r2 .lbrank{color:#C0C0C0}.r3 .lbrank{color:#CD7F32}
 .lbname{flex:1;font-size:12px;font-weight:600}
 .lbwpm{font-family:var(--fd);font-size:14px;color:var(--gold);font-weight:700}
-/* SPECTATOR */
+
+/* ── SPECTATOR ── */
 .spec-bar{background:linear-gradient(135deg,rgba(153,63,255,.1),rgba(68,0,153,.1));border:1px solid rgba(153,63,255,.25);border-radius:9px;padding:10px 18px;text-align:center;margin-bottom:14px;font-family:var(--fd);font-size:10px;letter-spacing:3px;color:var(--purple);display:none;}
 .spec-bar.show{display:block}
 .slist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .stag{background:rgba(153,63,255,.08);border:1px solid rgba(153,63,255,.18);border-radius:20px;padding:3px 10px;font-size:10px;color:var(--purple)}
-/* TOAST */
+
+/* ── TOAST ── */
 #toast-c{position:fixed;top:16px;right:16px;z-index:2000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
-.toast{background:var(--bg3);border-radius:9px;padding:11px 16px;border-left:3px solid var(--g);font-size:12px;max-width:280px;animation:tIn .25s ease;box-shadow:0 4px 24px rgba(0,0,0,.5);pointer-events:all;}
+.toast{background:var(--bg3);border-radius:9px;padding:11px 16px;border-left:3px solid var(--g);font-size:12px;max-width:280px;animation:tIn .25s ease;box-shadow:0 4px 24px rgba(0,0,0,.5);}
 .toast.ok{border-color:#00FF88}.toast.er{border-color:var(--red)}.toast.gd{border-color:var(--gold)}
 @keyframes tIn{from{transform:translateX(110%);opacity:0}to{transform:translateX(0);opacity:1}}
 @keyframes tOut{from{transform:translateX(0);opacity:1}to{transform:translateX(110%);opacity:0}}
-/* CONN */
+
+/* ── CONNECTION ── */
 .conn-dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:5px;}
 .conn-dot.ok{background:#00FF88;box-shadow:0 0 6px #00FF88}
 .conn-dot.bad{background:var(--red);box-shadow:0 0 6px var(--red)}
 .conn-dot.mid{background:var(--gold);box-shadow:0 0 6px var(--gold);animation:blink2 1s infinite}
-/* FOOTER */
+
+/* ── FOOTER ── */
 footer{border-top:1px solid var(--border);padding:16px 0;text-align:center;font-family:var(--fm);font-size:10px;color:var(--muted);letter-spacing:2px;position:relative;z-index:1;margin-top:20px;}
 footer span{color:var(--gold);font-family:var(--fd)}
+
 ::-webkit-scrollbar{width:4px;height:4px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
 </style>
 </head>
 <body>
+
+<!-- Custom cursor -->
+<div id="cursor">
+  <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="10" cy="10" r="4" fill="#00FFCC" opacity="0.9"/>
+    <circle cx="10" cy="10" r="7" stroke="#00FFCC" stroke-width="1.2" opacity="0.5"/>
+    <line x1="10" y1="0" x2="10" y2="5" stroke="#00FFCC" stroke-width="1.5" opacity="0.7"/>
+    <line x1="10" y1="15" x2="10" y2="20" stroke="#00FFCC" stroke-width="1.5" opacity="0.7"/>
+    <line x1="0" y1="10" x2="5" y2="10" stroke="#00FFCC" stroke-width="1.5" opacity="0.7"/>
+    <line x1="15" y1="10" x2="20" y2="10" stroke="#00FFCC" stroke-width="1.5" opacity="0.7"/>
+  </svg>
+</div>
+<div id="cursor-trail"></div>
 
 <div id="toast-c"></div>
 
@@ -199,6 +366,7 @@ footer span{color:var(--gold);font-family:var(--fd)}
   <div class="cdl" id="cdLabel">BERSIAP MENGETIK</div>
 </div>
 
+<!-- Setup Modal -->
 <div class="overlay" id="setupModal">
   <div class="modal">
     <h2>⚡ MASUK ARENA</h2>
@@ -208,7 +376,7 @@ footer span{color:var(--gold);font-family:var(--fd)}
       <input class="ifield" id="inpName" placeholder="Nama kamu..." maxlength="20" autocomplete="off">
     </div>
     <div class="igroup">
-      <label>Pilih Avatar</label>
+      <label>Pilih Avatar Kendaraanmu</label>
       <div class="avpick" id="avpick">
         <div class="avopt" data-e="🏎️">🏎️</div>
         <div class="avopt" data-e="🚀">🚀</div>
@@ -220,12 +388,15 @@ footer span{color:var(--gold);font-family:var(--fd)}
         <div class="avopt" data-e="🌊">🌊</div>
         <div class="avopt" data-e="🎯">🎯</div>
         <div class="avopt" data-e="💀">💀</div>
+        <div class="avopt" data-e="🏍️">🏍️</div>
+        <div class="avopt" data-e="🛸">🛸</div>
       </div>
     </div>
     <button class="btn btn-gold" id="btnEnter" style="width:100%;margin-top:8px;padding:12px">MASUK KE ARENA ▶</button>
   </div>
 </div>
 
+<!-- Result Modal -->
 <div class="overlay" id="resultModal" style="display:none">
   <div class="modal" style="max-width:550px">
     <h2 id="resultTitle">🏆 HASIL LOMBA</h2>
@@ -240,6 +411,7 @@ footer span{color:var(--gold);font-family:var(--fd)}
   </div>
 </div>
 
+<!-- HEADER -->
 <header>
   <div class="wrap">
     <div class="hinner">
@@ -273,13 +445,14 @@ footer span{color:var(--gold);font-family:var(--fd)}
 <main>
 <div class="wrap">
   <div class="sfeed" id="sfeed">
-    <div class="sitem">⚡ <span class="hl">TypeRace ALHACKER168</span> — Siap berlomba! Teknologi P2P WebRTC — tanpa server, tanpa Firebase.</div>
+    <div class="sitem">⚡ <span class="hl">TypeRace ALHACKER168</span> — Siap berlomba! P2P WebRTC — tanpa server, tanpa Firebase.</div>
   </div>
 
+  <!-- HOME -->
   <div id="homeSection">
     <div class="rcard">
       <h3>🚀 Buat Room Baru</h3>
-      <p>Kamu jadi Host. Setelah room dibuat, bagikan kode/link ke teman untuk bergabung.</p>
+      <p>Kamu jadi Host. Setelah room dibuat, bagikan kode ke teman untuk bergabung.</p>
       <div class="igroup" style="margin-bottom:8px">
         <label>Nama Room</label>
         <input class="ifield" id="inpRoomName" placeholder="Nama room..." maxlength="25" autocomplete="off">
@@ -304,13 +477,14 @@ footer span{color:var(--gold);font-family:var(--fd)}
       </div>
       <button class="btn btn-c" id="btnJoin" style="margin-bottom:14px">GABUNG →</button>
       <div style="font-size:9px;letter-spacing:2px;color:var(--muted);margin-bottom:6px">STATUS KONEKSI</div>
-      <div id="connStatus" style="font-family:var(--fm);font-size:11px;color:var(--muted);display:flex;align-items:center">
+      <div style="font-family:var(--fm);font-size:11px;color:var(--muted);display:flex;align-items:center">
         <span class="conn-dot mid" id="connDot"></span><span id="connText">Menginisialisasi PeerJS...</span>
       </div>
-      <div style="font-size:10px;color:var(--muted);margin-top:8px">ID Kamu: <span id="myPeerId" style="color:var(--g);font-family:var(--fm);cursor:pointer" title="Klik copy">...</span></div>
+      <div style="font-size:10px;color:var(--muted);margin-top:8px">ID Kamu: <span id="myPeerId" style="color:var(--g);font-family:var(--fm)" title="Klik copy">...</span></div>
     </div>
   </div>
 
+  <!-- RACE AREA -->
   <div id="raceArea">
     <div class="spec-bar" id="specBar">👁 MODE PENONTON — Anda sedang menonton perlombaan berlangsung</div>
     <div class="race-head">
@@ -325,7 +499,9 @@ footer span{color:var(--gold);font-family:var(--fd)}
         <button class="btn btn-red" id="btnLeave">✗ KELUAR</button>
       </div>
     </div>
-    <div class="lobby" id="lobbyDiv">
+
+    <!-- Lobby -->
+    <div class="lobby">
       <div class="lhead">
         <div class="lhead-title">PEMAIN DI ROOM</div>
         <div class="code-badge" id="codeBadge" title="Klik salin link">📋 ID: <span id="codeSpan">—</span></div>
@@ -333,10 +509,14 @@ footer span{color:var(--gold);font-family:var(--fd)}
       <div class="plist" id="playerList"></div>
       <div class="slist" id="specList"></div>
     </div>
+
+    <!-- Track -->
     <div class="track-wrap">
-      <div class="twrap-title">LINTASAN BALAP</div>
+      <div class="twrap-title">🏁 LINTASAN BALAP</div>
       <div id="trackList"></div>
     </div>
+
+    <!-- Stats -->
     <div class="stats">
       <div class="stat wpm"><div class="stat-v" id="sWpm">0</div><div class="stat-l">WPM</div></div>
       <div class="stat acc"><div class="stat-v" id="sAcc">100%</div><div class="stat-l">AKURASI</div></div>
@@ -344,14 +524,15 @@ footer span{color:var(--gold);font-family:var(--fd)}
       <div class="stat pos"><div class="stat-v" id="sPos">—</div><div class="stat-l">POSISI</div></div>
     </div>
     <div class="pbar-wrap"><div class="pbar" id="pbar" style="width:0%"></div></div>
+
+    <!-- Typing -->
     <div class="typing-sec" id="typingSec">
       <div class="tdisplay" id="tdisplay">
         <span style="color:var(--muted);font-family:var(--fd);font-size:12px;letter-spacing:4px">MENUNGGU RACE DIMULAI...</span>
       </div>
-      <textarea class="tinput" id="tinput"
-        placeholder="Ketik di sini saat race dimulai..."
-        disabled autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-      ></textarea>
+      <input type="text" class="tinput" id="tinput"
+        placeholder="Ketik kata di sini, tekan SPASI untuk lanjut kata berikutnya..."
+        disabled autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
     </div>
   </div>
 </div>
@@ -366,68 +547,105 @@ footer span{color:var(--gold);font-family:var(--fd)}
 <script>
 // ================================================================
 //  TypeRace ALHACKER168 — WebRTC P2P Multiplayer
-//  Uses PeerJS (free public server) — No Firebase, No backend
+//  Word-by-word typing system + Custom cursor + Vehicle finish line
 // ================================================================
 
+// ── CUSTOM CURSOR ──────────────────────────────────────────────
+const cursorEl = document.getElementById('cursor');
+const trailEl  = document.getElementById('cursor-trail');
+let mx=0, my=0, tx=0, ty=0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursorEl.style.left = (mx - 10) + 'px';
+  cursorEl.style.top  = (my - 10) + 'px';
+});
+
+// Trail follows with slight lag
+function animTrail(){
+  tx += (mx - tx) * 0.25;
+  ty += (my - ty) * 0.25;
+  trailEl.style.left = (tx - 4) + 'px';
+  trailEl.style.top  = (ty - 4) + 'px';
+  requestAnimationFrame(animTrail);
+}
+animTrail();
+
+// Scale cursor on clickable elements
+document.addEventListener('mouseover', e => {
+  const el = e.target;
+  const isClickable = el.matches('button,a,.btn,.avopt,.code-badge,[id="myPeerId"]');
+  cursorEl.style.transform = isClickable ? 'scale(1.5)' : 'scale(1)';
+  trailEl.style.opacity = isClickable ? '.15' : '.4';
+});
+
+// Click ripple on cursor
+document.addEventListener('click', e => {
+  cursorEl.style.transform = 'scale(0.7)';
+  setTimeout(() => { cursorEl.style.transform = 'scale(1)'; }, 120);
+});
+
+// Hide cursor when leaving window
+document.addEventListener('mouseleave', () => { cursorEl.style.opacity='0'; trailEl.style.opacity='0'; });
+document.addEventListener('mouseenter', () => { cursorEl.style.opacity='1'; trailEl.style.opacity='.4'; });
+
+// ── TEXTS ──────────────────────────────────────────────────────
 const TEXTS = {
-  id:["Teknologi informasi telah mengubah cara kita berkomunikasi dan bekerja setiap harinya dengan sangat drastis.",
-      "Kecepatan mengetik adalah keterampilan penting yang harus dikuasai di era digital yang terus berkembang.",
-      "Indonesia adalah negara kepulauan terbesar di dunia dengan lebih dari tujuh belas ribu pulau yang indah.",
-      "Belajar dengan tekun dan konsisten setiap hari akan membawa hasil yang luar biasa dalam kehidupan nyata.",
-      "Semangat juang yang tinggi dan kerja keras tanpa henti adalah kunci kesuksesan setiap individu berbakat.",
-      "Inovasi teknologi terus mendorong kemajuan peradaban manusia ke tingkat yang lebih tinggi dari sebelumnya.",
-      "Membaca buku secara rutin dapat meningkatkan wawasan dan kemampuan berpikir kritis seseorang secara nyata."],
-  en:["The quick brown fox jumps over the lazy dog near the beautiful riverbank in the morning sunshine.",
-      "Technology has transformed the way we communicate collaborate and share information across the modern world.",
-      "Practice makes perfect when it comes to developing your typing speed accuracy and keyboard fluency.",
-      "The future belongs to those who believe in the beauty of their dreams and work hard daily.",
-      "Innovation drives progress and opens new doors to incredible opportunities never imagined before.",
-      "Success is not final and failure is not fatal it is the courage to continue that truly counts."],
-  ms:["Malaysia adalah sebuah negara yang kaya dengan kepelbagaian budaya tradisi dan warisan yang sangat unik.",
-      "Kelajuan menaip adalah kemahiran penting dalam dunia digital yang semakin maju dan berkembang pesat hari ini.",
-      "Usaha tangga kejayaan dan kerja keras yang berterusan adalah kunci untuk mencapai impian dalam hidup."],
-  es:["La velocidad de escritura es una habilidad importante en la era digital moderna y tecnológica.",
-      "El rápido zorro marrón salta ágilmente sobre el perro perezoso en el hermoso jardín.",
-      "La tecnología ha transformado profundamente la forma en que nos comunicamos y trabajamos juntos."],
-  fr:["La technologie a transformé notre façon de communiquer et de travailler au quotidien dans le monde moderne.",
-      "La vitesse de frappe est une compétence essentielle dans le monde numérique actuel et connecté.",
-      "Le renard brun rapide saute gracieusement par-dessus le chien paresseux dans le jardin fleuri."],
-  de:["Technologie hat die Art und Weise wie wir kommunizieren und miteinander arbeiten grundlegend verändert.",
-      "Schreibgeschwindigkeit ist eine wichtige Fähigkeit im modernen digitalen Zeitalter von heute.",
-      "Der schnelle braune Fuchs springt behende über den faulen Hund im grünen schönen Garten."],
-  ja:["技術革新は私たちのコミュニケーションと仕事の方法を根本から大きく変えました。",
-      "タイピング速度はデジタル時代における非常に重要なスキルの一つです。",
-      "努力と継続的な練習が成功への確実な鍵となります。"],
-  zh:["技术创新从根本上改变了我们沟通和工作的方式，推动了社会进步。",
-      "打字速度是数字时代中非常重要的一项基本技能。",
-      "努力和坚持不懈是走向成功最可靠的关键所在。"],
-  ar:["التكنولوجيا غيرت طريقة تواصلنا وعملنا بشكل جذري في العصر الحديث.",
-      "سرعة الكتابة مهارة أساسية لا غنى عنها في العصر الرقمي المتقدم.",
-      "العلم والمثابرة هما المفتاح الحقيقي للنجاح في الحياة."],
-  ko:["기술 혁신은 우리의 소통 방식과 업무 방식을 근본적으로 바꾸어 놓았습니다.",
-      "타이핑 속도는 현대 디지털 시대에서 매우 중요한 핵심 기술입니다.",
-      "꾸준한 노력과 연습이 성공으로 가는 가장 확실한 길입니다."],
+  id:["Teknologi informasi telah mengubah cara kita berkomunikasi dan bekerja setiap harinya dengan sangat drastis",
+      "Kecepatan mengetik adalah keterampilan penting yang harus dikuasai di era digital yang terus berkembang",
+      "Indonesia adalah negara kepulauan terbesar di dunia dengan lebih dari tujuh belas ribu pulau yang indah",
+      "Belajar dengan tekun dan konsisten setiap hari akan membawa hasil yang luar biasa dalam kehidupan nyata",
+      "Semangat juang yang tinggi dan kerja keras tanpa henti adalah kunci kesuksesan setiap individu berbakat",
+      "Inovasi teknologi terus mendorong kemajuan peradaban manusia ke tingkat yang lebih tinggi dari sebelumnya",
+      "Membaca buku secara rutin dapat meningkatkan wawasan dan kemampuan berpikir kritis seseorang secara nyata"],
+  en:["The quick brown fox jumps over the lazy dog near the beautiful riverbank in the morning sunshine",
+      "Technology has transformed the way we communicate collaborate and share information across the modern world",
+      "Practice makes perfect when it comes to developing your typing speed accuracy and keyboard fluency",
+      "The future belongs to those who believe in the beauty of their dreams and work hard daily",
+      "Innovation drives progress and opens new doors to incredible opportunities never imagined before",
+      "Success is not final and failure is not fatal it is the courage to continue that truly counts"],
+  ms:["Malaysia adalah sebuah negara yang kaya dengan kepelbagaian budaya tradisi dan warisan yang sangat unik",
+      "Kelajuan menaip adalah kemahiran penting dalam dunia digital yang semakin maju dan berkembang pesat hari ini",
+      "Usaha tangga kejayaan dan kerja keras yang berterusan adalah kunci untuk mencapai impian dalam hidup"],
+  es:["La velocidad de escritura es una habilidad importante en la era digital moderna y tecnologica",
+      "El rapido zorro marron salta agilmente sobre el perro perezoso en el hermoso jardin",
+      "La tecnologia ha transformado profundamente la forma en que nos comunicamos y trabajamos juntos"],
+  fr:["La technologie a transforme notre facon de communiquer et de travailler au quotidien dans le monde moderne",
+      "La vitesse de frappe est une competence essentielle dans le monde numerique actuel et connecte",
+      "Le renard brun rapide saute gracieusement par dessus le chien paresseux dans le jardin fleuri"],
+  de:["Technologie hat die Art und Weise wie wir kommunizieren und miteinander arbeiten grundlegend veraendert",
+      "Schreibgeschwindigkeit ist eine wichtige Faehigkeit im modernen digitalen Zeitalter von heute",
+      "Der schnelle braune Fuchs springt behende ueber den faulen Hund im gruenen schoenen Garten"],
+  ja:["技術革新は私たちのコミュニケーションと仕事の方法を根本から大きく変えました",
+      "タイピング速度はデジタル時代における非常に重要なスキルの一つです",
+      "努力と継続的な練習が成功への確実な鍵となります"],
+  zh:["技术创新从根本上改变了我们沟通和工作的方式推动了社会进步",
+      "打字速度是数字时代中非常重要的一项基本技能",
+      "努力和坚持不懈是走向成功最可靠的关键所在"],
+  ar:["التكنولوجيا غيرت طريقة تواصلنا وعملنا بشكل جذري في العصر الحديث",
+      "سرعة الكتابة مهارة اساسية لا غنى عنها في العصر الرقمي المتقدم",
+      "العلم والمثابرة هما المفتاح الحقيقي للنجاح في الحياة"],
+  ko:["기술 혁신은 우리의 소통 방식과 업무 방식을 근본적으로 바꾸어 놓았습니다",
+      "타이핑 속도는 현대 디지털 시대에서 매우 중요한 핵심 기술입니다",
+      "꾸준한 노력과 연습이 성공으로 가는 가장 확실한 길입니다"],
 };
 function randText(l){const a=TEXTS[l]||TEXTS.id;return a[Math.floor(Math.random()*a.length)]}
 
 // ── STATE ──
-const S={
-  name:'',avatar:'🏎️',lang:'id',
-  peerId:'',peer:null,
-  isHost:false,isSpec:false,isReady:false,
-  raceOn:false,raceDone:false,
-  text:'',typed:'',startTime:null,
-  myProg:0,myWpm:0,myAcc:100,
+const S = {
+  name:'', avatar:'🏎️', lang:'id',
+  peerId:'', peer:null,
+  isHost:false, isSpec:false, isReady:false,
+  raceOn:false, raceDone:false,
+  text:'', words:[], currentWordIdx:0,
+  currentInput:'', wrongWords:new Set(),
+  completedWords:0, startTime:null,
+  myProg:0, myWpm:0, myAcc:100,
   timerIv:null,
-  conns:{},        // host: peerId→conn
-  hostConn:null,   // client: conn to host
-  players:{},      // peerId→playerObj
-  specs:{},
+  conns:{}, hostConn:null,
+  players:{}, specs:{},
   colors:['#00FFCC','#FFD700','#FF3366','#00AAFF','#BB66FF','#FF8844','#44FF88','#FF44BB'],
-  colorMap:{},
-  maxPlayers:4,
-  roomName:'',
-  raceStatus:'waiting',
+  colorMap:{}, maxPlayers:4, roomName:'', raceStatus:'waiting',
 };
 
 const $=id=>document.getElementById(id);
@@ -453,7 +671,7 @@ function log(html){
   f.appendChild(d);f.scrollTop=f.scrollHeight;
   while(f.children.length>80)f.removeChild(f.firstChild);
 }
-function save(){try{localStorage.setItem('tr168',JSON.stringify({name:S.name,id:S.peerId,avatar:S.avatar,lang:S.lang}))}catch(e){}}
+function save(){try{localStorage.setItem('tr168',JSON.stringify({name:S.name,avatar:S.avatar,lang:S.lang}))}catch(e){}}
 function load(){
   try{
     const d=JSON.parse(localStorage.getItem('tr168')||'null');
@@ -461,21 +679,107 @@ function load(){
   }catch(e){}
 }
 
-// ── PEERJS INIT ──
+// ── WORD-BASED TYPING ENGINE ────────────────────────────────────
+function initWords(text){
+  S.words = text.trim().split(/\s+/);
+  S.currentWordIdx = 0;
+  S.currentInput = '';
+  S.wrongWords = new Set();
+  S.completedWords = 0;
+}
+
+// Progress = words completed / total words (0–100)
+function calcProgress(){
+  return Math.round((S.completedWords / S.words.length) * 100);
+}
+
+// ── RENDER WORD DISPLAY ─────────────────────────────────────────
+function renderWords(){
+  const d = $('tdisplay');
+  if(!S.words.length){d.innerHTML='';return;}
+  d.innerHTML = '';
+
+  S.words.forEach((word, wi) => {
+    const span = document.createElement('span');
+    span.className = 'word';
+    span.id = `word-${wi}`;
+
+    if(wi < S.currentWordIdx){
+      // Completed word
+      if(S.wrongWords.has(wi)){
+        span.classList.add('wrong');
+        span.textContent = word;
+      } else {
+        span.classList.add('done');
+        span.textContent = word;
+      }
+    } else if(wi === S.currentWordIdx){
+      // Active word — render per character
+      span.classList.add('active');
+      const typed = S.currentInput;
+      for(let ci = 0; ci < word.length; ci++){
+        const ch = document.createElement('span');
+        ch.className = 'ch';
+        ch.textContent = word[ci];
+        if(ci < typed.length){
+          ch.classList.add(typed[ci] === word[ci] ? 'ok' : 'bad');
+        } else if(ci === typed.length){
+          ch.classList.add('cur');
+        } else {
+          ch.classList.add('un');
+        }
+        span.appendChild(ch);
+      }
+    } else {
+      // Upcoming word
+      span.classList.add('pending');
+      span.textContent = word;
+    }
+
+    d.appendChild(span);
+  });
+
+  // Auto-scroll active word into view
+  const activeWord = document.getElementById(`word-${S.currentWordIdx}`);
+  if(activeWord) activeWord.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+// ── VEHICLE SPARK EFFECT ─────────────────────────────────────────
+function spawnExhaust(carEl){
+  const sparks = ['💨','✨','⚡'];
+  const sp = document.createElement('div');
+  sp.className = 'exhaust';
+  sp.textContent = sparks[Math.floor(Math.random()*sparks.length)];
+  sp.style.cssText = `left:${parseInt(carEl.style.left)-20}px;top:${carEl.parentElement.offsetHeight/2-6}px`;
+  carEl.parentElement.appendChild(sp);
+  setTimeout(()=>sp.remove(), 600);
+}
+
+function spawnSpeedLines(track, carLeft){
+  for(let i=0;i<3;i++){
+    const ln = document.createElement('div');
+    ln.className = 'speed-line';
+    const w = 20+Math.random()*30;
+    ln.style.cssText = `left:${carLeft-w-30}px;top:${10+Math.random()*28}px;width:${w}px;background:rgba(255,215,0,${0.2+Math.random()*0.2});`;
+    track.appendChild(ln);
+    setTimeout(()=>ln.remove(), 400);
+  }
+}
+
+// ── PEER JS ────────────────────────────────────────────────────
+let peerReady=false;
+
 function initPeer(){
   try{
     S.peer=new Peer({debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]}});
   }catch(ex){
-    log('<span class="rd">PeerJS gagal load. Cek koneksi internet.</span>');
-    return;
+    log('<span class="rd">PeerJS gagal load.</span>');return;
   }
   S.peer.on('open',id=>{
-    S.peerId=id;
-    save();
+    S.peerId=id; save();
     $('myPeerId').textContent=id;
     setConn('ok','Siap — ID: '+id);
-    log(`🌐 Peer ID kamu: <span class="hl">${id}</span> (klik untuk copy)`);
-    // Host listen
+    log(`🌐 Peer ID: <span class="hl">${id}</span>`);
     S.peer.on('connection',conn=>{
       if(!S.isHost) return;
       conn.on('open',()=>hostOnConn(conn));
@@ -485,35 +789,29 @@ function initPeer(){
   });
   S.peer.on('error',e=>{
     setConn('bad','Error: '+e.type);
-    if(e.type==='peer-unavailable') toast('Host tidak ditemukan. Cek kode!','er');
-    else if(e.type==='network'||e.type==='disconnected') toast('Koneksi bermasalah','er');
+    if(e.type==='peer-unavailable') toast('Host tidak ditemukan!','er');
     else log(`<span class="rd">Peer error: ${e.type}</span>`);
   });
-  S.peer.on('disconnected',()=>{setConn('mid','Terputus, reconnect...');try{S.peer.reconnect()}catch(e){}});
+  S.peer.on('disconnected',()=>{setConn('mid','Reconnect...');try{S.peer.reconnect()}catch(e){}});
 }
 
-function setConn(type,msg){
-  $('connDot').className=`conn-dot ${type}`;
-  $('connText').textContent=msg;
-}
+function setConn(t,m){$('connDot').className=`conn-dot ${t}`;$('connText').textContent=m;}
 
-// Copy peer ID on click
 $('myPeerId').addEventListener('click',()=>{
   navigator.clipboard?.writeText(S.peerId).then(()=>toast('Peer ID disalin!','ok')).catch(()=>{});
 });
 
-// ── HOST LOGIC ──
+// ── HOST LOGIC ─────────────────────────────────────────────────
 function hostOnConn(conn){
   const pid=conn.peer;
   S.conns[pid]=conn;
   conn.on('data',d=>hostRecv(pid,d));
   conn.on('close',()=>{
-    const name=S.players[pid]?.name||S.specs[pid]?.name||pid;
-    log(`👋 <span class="hl">${name}</span> terputus`);
-    delete S.conns[pid]; delete S.players[pid]; delete S.specs[pid]; delete S.colorMap[pid];
-    bcastState(); renderLobby(); renderTrack();
+    const nm=S.players[pid]?.name||S.specs[pid]?.name||pid;
+    log(`👋 <span class="hl">${nm}</span> terputus`);
+    delete S.conns[pid];delete S.players[pid];delete S.specs[pid];delete S.colorMap[pid];
+    bcastState();renderLobby();renderTrack();
   });
-  // Send welcome
   setTimeout(()=>sendTo(conn,{type:'WELCOME',state:mkState()}),200);
 }
 
@@ -527,20 +825,20 @@ function hostRecv(pid,d){
         S.players[pid]={id:pid,name:d.name,avatar:d.avatar,ready:false,prog:0,wpm:0,done:false,finishTime:null};
         log(`👤 <span class="hl">${d.name}</span> bergabung`);
       }
-      bcastState(); renderLobby(); renderTrack(); break;
+      bcastState();renderLobby();renderTrack();break;
     case'READY':
       if(S.players[pid]) S.players[pid].ready=d.ready;
-      bcastState(); renderLobby(); break;
+      bcastState();renderLobby();break;
     case'PROGRESS':
       if(S.players[pid]){S.players[pid].prog=d.prog;S.players[pid].wpm=d.wpm;}
-      bcastState(); renderTrack(); break;
+      bcastState();renderTrack();break;
     case'FINISHED':
       if(S.players[pid]){
         S.players[pid].done=true;S.players[pid].finishTime=d.finishTime;
         S.players[pid].wpm=d.wpm;S.players[pid].prog=100;
         log(`🏁 <span class="gd">${S.players[pid].name}</span> selesai! WPM: ${d.wpm}`);
       }
-      bcastState(); checkAllDone(); break;
+      bcastState();checkAllDone();break;
   }
 }
 
@@ -550,49 +848,36 @@ function checkAllDone(){
     S.raceStatus='finished';
     const lb=mkLeaderboard();
     bcastMsg({type:'RACE_OVER',players:lb});
-    bcastState();
-    showResult(lb);
+    bcastState();showResult(lb);
   }
 }
 
 function mkLeaderboard(){
   return Object.values(S.players).sort((a,b)=>{
     if(a.done&&b.done) return a.finishTime-b.finishTime;
-    if(a.done) return -1; if(b.done) return 1;
+    if(a.done) return -1;if(b.done) return 1;
     return b.prog-a.prog;
   });
 }
 
 function mkState(){
-  return {
-    roomName:S.roomName,hostId:S.peerId,
-    maxPlayers:S.maxPlayers,status:S.raceStatus,
-    text:S.text,lang:S.lang,
-    players:S.players,specs:S.specs,
-  };
+  return {roomName:S.roomName,hostId:S.peerId,maxPlayers:S.maxPlayers,
+    status:S.raceStatus,text:S.text,lang:S.lang,players:S.players,specs:S.specs};
 }
 
 function bcastMsg(msg){Object.values(S.conns).forEach(c=>sendTo(c,msg));}
 function bcastState(){bcastMsg({type:'STATE',state:mkState()});}
 function sendTo(conn,msg){try{conn.send(msg)}catch(e){}}
 
-// ── CLIENT LOGIC ──
+// ── CLIENT LOGIC ───────────────────────────────────────────────
 function connectToHost(hostId){
-  if(!S.peer||!S.peerId){toast('Peer belum siap, tunggu...','er');return}
+  if(!S.peer||!S.peerId){toast('Peer belum siap!','er');return}
   setConn('mid','Menghubungkan...');
   const conn=S.peer.connect(hostId,{reliable:true});
-  conn.on('open',()=>{
-    S.hostConn=conn;
-    setConn('ok','Terhubung!');
-    log(`🔗 Terhubung ke <span class="hl">${hostId}</span>`);
-  });
+  conn.on('open',()=>{S.hostConn=conn;setConn('ok','Terhubung!');log(`🔗 Terhubung ke <span class="hl">${hostId}</span>`);});
   conn.on('data',d=>clientRecv(d));
-  conn.on('close',()=>{
-    setConn('bad','Koneksi putus');
-    toast('Host terputus!','er');
-    if(S.raceOn||$('raceArea').style.display!=='none') leaveRoom(true);
-  });
-  conn.on('error',()=>toast('Gagal konek ke host','er'));
+  conn.on('close',()=>{setConn('bad','Putus');toast('Host terputus!','er');if($('raceArea').style.display!=='none')leaveRoom(true);});
+  conn.on('error',()=>toast('Gagal konek','er'));
 }
 
 function clientRecv(d){
@@ -602,42 +887,38 @@ function clientRecv(d){
       const pCount=Object.keys(d.state.players||{}).length;
       S.isSpec=d.state.status==='playing'||pCount>=(d.state.maxPlayers||4);
       S.hostConn.send({type:'JOIN',name:S.name,avatar:S.avatar,asSpec:S.isSpec});
-      showRaceArea(d.state.roomName||d.state.hostId, d.state.hostId);
+      showRaceArea(d.state.roomName||d.state.hostId,d.state.hostId);
       if(S.isSpec) toast('Bergabung sebagai penonton','gd');
       break;
-    case'STATE': applyState(d.state); break;
-    case'COUNTDOWN': doCountdown(d.sec,null); break;
-    case'START':
-      S.text=d.text;
-      actualStartRace();
-      break;
-    case'RACE_OVER': showResult(d.players); break;
-    case'RESET': resetRaceUI(); break;
+    case'STATE': applyState(d.state);break;
+    case'COUNTDOWN': doCountdown(d.sec,null);break;
+    case'START': S.text=d.text;actualStartRace();break;
+    case'RACE_OVER': showResult(d.players);break;
+    case'RESET': resetRaceUI();break;
   }
 }
 
 function applyState(st){
   if(!st) return;
-  S.players=st.players||{};S.specs=st.specs||{};
-  S.raceStatus=st.status;
+  S.players=st.players||{};S.specs=st.specs||{};S.raceStatus=st.status;
   if(st.text) S.text=st.text;
-  renderLobby(); renderTrack(); updateStatusBadge(st.status);
+  renderLobby();renderTrack();updateStatusBadge(st.status);
 }
 
-// ── AVATAR ──
+// ── AVATAR ─────────────────────────────────────────────────────
 document.querySelectorAll('.avopt').forEach(el=>{
   el.addEventListener('click',()=>{
     document.querySelectorAll('.avopt').forEach(x=>x.classList.remove('sel'));
-    el.classList.add('sel'); S.avatar=el.dataset.e;
+    el.classList.add('sel');S.avatar=el.dataset.e;
   });
 });
 document.querySelector('.avopt')?.click();
 
-// ── SETUP ──
+// ── SETUP ──────────────────────────────────────────────────────
 $('btnEnter').addEventListener('click',()=>{
   const n=$('inpName').value.trim();
   if(!n){toast('Masukkan nama!','er');return}
-  S.name=n; save();
+  S.name=n;save();
   $('hdrName').textContent=`${S.avatar} ${S.name}`;
   $('setupModal').style.display='none';
   log(`👋 <span class="hl">${S.name}</span> masuk arena`);
@@ -646,7 +927,7 @@ $('inpName').addEventListener('keydown',e=>{if(e.key==='Enter')$('btnEnter').cli
 $('btnChangeName').addEventListener('click',()=>{$('inpName').value=S.name;$('setupModal').style.display='flex';});
 $('langSel').addEventListener('change',e=>{S.lang=e.target.value;save();});
 
-// ── CREATE ROOM ──
+// ── CREATE ROOM ────────────────────────────────────────────────
 $('btnCreate').addEventListener('click',()=>{
   if(!S.name){toast('Setup nama dulu!','er');return}
   if(!S.peerId){toast('Koneksi belum siap!','er');return}
@@ -657,24 +938,23 @@ $('btnCreate').addEventListener('click',()=>{
   S.raceStatus='waiting';
   S.players[S.peerId]={id:S.peerId,name:S.name,avatar:S.avatar,ready:true,prog:0,wpm:0,done:false,finishTime:null};
   showRaceArea(S.roomName,S.peerId);
-  log(`🚪 Room <span class="hl">${S.roomName}</span> dibuat | ID: <span class="gd">${S.peerId}</span>`);
+  log(`🚪 Room <span class="hl">${S.roomName}</span> | ID: <span class="gd">${S.peerId}</span>`);
   toast('Room dibuat! Share ID ke teman','ok');
 });
 
-// ── JOIN ROOM ──
+// ── JOIN ROOM ──────────────────────────────────────────────────
 $('btnJoin').addEventListener('click',()=>{
   const code=$('inpJoinCode').value.trim();
-  if(!code){toast('Masukkan Peer ID host!','er');return}
+  if(!code){toast('Masukkan ID host!','er');return}
   if(!S.name){toast('Setup nama dulu!','er');return}
   if(!S.peerId){toast('Koneksi belum siap!','er');return}
-  S.isHost=false;
-  S.raceStatus='waiting';
+  S.isHost=false;S.raceStatus='waiting';
   showRaceArea('Menghubungkan...',code);
   connectToHost(code);
-  log(`🔗 Mencoba join: <span class="hl">${code}</span>`);
+  log(`🔗 Join: <span class="hl">${code}</span>`);
 });
 
-// ── SHOW RACE AREA ──
+// ── SHOW RACE AREA ─────────────────────────────────────────────
 function showRaceArea(name,code){
   $('homeSection').style.display='none';
   $('raceArea').style.display='block';
@@ -686,7 +966,7 @@ function showRaceArea(name,code){
     $('btnReady').style.display='block';
     if(S.isHost){$('btnStart').style.display='block';$('btnStart').disabled=false;}
   }
-  renderLobby(); renderTrack();
+  renderLobby();renderTrack();
 }
 
 $('codeBadge').addEventListener('click',()=>{
@@ -697,13 +977,13 @@ $('codeBadge').addEventListener('click',()=>{
     .catch(()=>toast('ID: '+id,'gd'));
 });
 
-// ── RENDER LOBBY ──
+// ── RENDER LOBBY ───────────────────────────────────────────────
 function renderLobby(){
   const pl=$('playerList');pl.innerHTML='';
   Object.values(S.players).forEach(p=>{
     const c=getColor(p.id);
     const isme=p.id===S.peerId;
-    const ishost=S.isHost?p.id===S.peerId:false;
+    const ishost=S.isHost&&p.id===S.peerId;
     const el=document.createElement('div');
     el.className=`pcard${p.ready?' ready':''}${ishost?' ishost':''}${isme?' isme':''}`;
     el.innerHTML=`<div class="pav" style="background:${c}1A;border:1.5px solid ${c}55">${p.avatar}</div>
@@ -719,34 +999,67 @@ function renderLobby(){
   });
 }
 
-// ── RENDER TRACK ──
+// ── RENDER TRACK ───────────────────────────────────────────────
 function renderTrack(){
   const tl=$('trackList');
   const pls=Object.values(S.players).sort((a,b)=>b.prog-a.prog);
   const IDS=new Set(pls.map(p=>p.id));
   Array.from(tl.children).forEach(el=>{const pid=el.id?.slice(2);if(pid&&!IDS.has(pid))el.remove();});
+
   pls.forEach(p=>{
     const c=getColor(p.id);
     const isme=p.id===S.peerId;
     let tr=document.getElementById(`t-${p.id}`);
     if(!tr){
       tr=document.createElement('div');tr.className='track';tr.id=`t-${p.id}`;
-      tr.innerHTML=`<div class="tbg"><div class="tlines"></div><div class="tfill" id="f-${p.id}" style="background:${c}"></div></div>
+      tr.innerHTML=`
+        <div class="tbg"></div>
+        <div class="tfill" id="f-${p.id}" style="background:${c}"></div>
         <div class="tfinish"></div>
-        <div class="tcar${isme?' mine':''}" id="c-${p.id}">${p.avatar||'🏎️'}</div>
-        <div class="tpinfo"><span class="tpname" style="color:${c}">${p.name}</span><span class="twpm" id="w-${p.id}">0 WPM</span></div>`;
+        <div class="tcar${isme?' mine':''}" id="c-${p.id}" style="left:24px">${p.avatar||'🏎️'}</div>
+        <div class="tpinfo">
+          <span class="tpname" style="color:${c}">${p.name}${isme?' ★':''}</span>
+          <span class="twpm" id="w-${p.id}">0 WPM</span>
+          <span class="tprog" id="pg-${p.id}">0%</span>
+        </div>`;
       tl.appendChild(tr);
     }
+
     const pct=Math.min(100,p.prog||0);
     const fill=document.getElementById(`f-${p.id}`);
     const car=document.getElementById(`c-${p.id}`);
     const wpmEl=document.getElementById(`w-${p.id}`);
+    const progEl=document.getElementById(`pg-${p.id}`);
+
     if(fill) fill.style.width=pct+'%';
     if(wpmEl) wpmEl.textContent=(p.wpm||0)+' WPM';
+    if(progEl) progEl.textContent=pct+'%';
+
     if(car){
       requestAnimationFrame(()=>{
-        const tw=tr.offsetWidth-110;
-        car.style.left=Math.max(20,Math.min(pct/100*tw+20,tw))+'px';
+        // Track usable width: total - right info panel (120px) - start margin
+        const tw = tr.offsetWidth - 130;
+        const startX = 24;
+        // At 100% progress → car is exactly at finish line (right edge - 10px)
+        const finishX = tr.offsetWidth - 14;
+        let newLeft;
+        if(pct >= 100){
+          newLeft = finishX;
+          if(!car.classList.contains('finished')){
+            car.classList.add('finished');
+            // Remove finished class after animation
+            setTimeout(()=>car.classList.remove('finished'), 700);
+          }
+        } else {
+          newLeft = startX + (pct / 100) * (finishX - startX - 30);
+        }
+        const prevLeft = parseInt(car.style.left) || startX;
+        car.style.left = newLeft + 'px';
+        // Spawn effects when car is moving (my car only)
+        if(isme && newLeft > prevLeft + 5 && S.raceOn){
+          spawnExhaust(car);
+          if(newLeft > prevLeft + 15) spawnSpeedLines(tr, newLeft);
+        }
       });
     }
   });
@@ -761,7 +1074,7 @@ function updateStatusBadge(status){
   b.style.borderColor=cols[status]||'var(--border2)';
 }
 
-// ── READY ──
+// ── READY ──────────────────────────────────────────────────────
 $('btnReady').addEventListener('click',()=>{
   if(S.raceOn) return;
   S.isReady=!S.isReady;
@@ -769,7 +1082,7 @@ $('btnReady').addEventListener('click',()=>{
   $('btnReady').className=`btn ${S.isReady?'btn-red':'btn-c'}`;
   if(S.isHost){
     if(S.players[S.peerId]) S.players[S.peerId].ready=S.isReady;
-    bcastState(); renderLobby();
+    bcastState();renderLobby();
   } else if(S.hostConn){
     S.hostConn.send({type:'READY',ready:S.isReady});
     if(S.players[S.peerId]) S.players[S.peerId].ready=S.isReady;
@@ -777,7 +1090,7 @@ $('btnReady').addEventListener('click',()=>{
   }
 });
 
-// ── START (Host) ──
+// ── START RACE (Host) ──────────────────────────────────────────
 $('btnStart').addEventListener('click',()=>{
   if(!S.isHost) return;
   S.text=randText(S.lang);
@@ -792,7 +1105,7 @@ $('btnStart').addEventListener('click',()=>{
   });
 });
 
-// ── COUNTDOWN ──
+// ── COUNTDOWN ─────────────────────────────────────────────────
 function doCountdown(sec,cb){
   const ov=$('cdOverlay'),num=$('cdNum'),lbl=$('cdLabel');
   ov.classList.add('show');
@@ -814,14 +1127,17 @@ function doCountdown(sec,cb){
   },1000);
 }
 
-// ── ACTUAL START ──
+// ── ACTUAL START ───────────────────────────────────────────────
 function actualStartRace(){
-  S.raceOn=true;S.raceDone=false;S.typed='';S.myProg=0;S.startTime=Date.now();
+  S.raceOn=true;S.raceDone=false;
+  S.startTime=Date.now();
+  initWords(S.text);
   $('cdOverlay').classList.remove('show');
   $('btnReady').style.display='none';$('btnStart').style.display='none';
-  $('tinput').disabled=false;$('tinput').value='';
-  if(!S.isSpec) $('tinput').focus();
-  renderTextDisplay();
+  const inp=$('tinput');
+  inp.disabled=false;inp.value='';
+  if(!S.isSpec) inp.focus();
+  renderWords();
   $('typingSec').classList.add('active');
   $('pbar').style.width='0%';
   S.timerIv=setInterval(updateStats,150);
@@ -829,60 +1145,98 @@ function actualStartRace(){
   log(`🏁 <span class="gd">RACE DIMULAI!</span>`);
 }
 
-// ── RENDER TEXT ──
-function renderTextDisplay(){
-  const d=$('tdisplay'),t=S.text,v=S.typed;
-  d.innerHTML='';
-  for(let i=0;i<t.length;i++){
-    const s=document.createElement('span');s.className='ch';s.textContent=t[i];
-    if(i<v.length) s.classList.add(v[i]===t[i]?'ok':'bad');
-    else if(i===v.length) s.classList.add('cur');
-    else s.classList.add('un');
-    d.appendChild(s);
-  }
-}
+// ── INPUT HANDLER — WORD-BY-WORD ───────────────────────────────
+$('tinput').addEventListener('keydown', e => {
+  if(!S.raceOn || S.raceDone || S.isSpec) return;
 
-// ── TYPING ──
-$('tinput').addEventListener('input',e=>{
-  if(!S.raceOn||S.raceDone||S.isSpec) return;
-  S.typed=e.target.value;
-  renderTextDisplay(); updateStats();
-  let streak=0;
-  for(let i=0;i<S.typed.length;i++){
-    if(i<S.text.length&&S.typed[i]===S.text[i]) streak=i+1; else break;
+  if(e.key === ' '){
+    e.preventDefault(); // Prevent space from being added to input
+    const typed = $('tinput').value.trim();
+    if(!typed) return; // don't advance on empty space
+
+    const currentWord = S.words[S.currentWordIdx];
+    const isCorrect = typed === currentWord;
+
+    if(!isCorrect){
+      S.wrongWords.add(S.currentWordIdx);
+      // shake feedback
+      $('typingSec').classList.add('err');
+      setTimeout(()=>$('typingSec').classList.remove('err'), 250);
+    }
+
+    // Advance to next word
+    S.currentWordIdx++;
+    S.completedWords = S.currentWordIdx;
+    S.currentInput = '';
+    $('tinput').value = '';
+
+    // Update progress
+    S.myProg = calcProgress();
+    $('pbar').style.width = S.myProg + '%';
+    if(S.players[S.peerId]){
+      S.players[S.peerId].prog = S.myProg;
+      S.players[S.peerId].wpm = S.myWpm;
+    }
+    renderTrack();
+    if(!S.isHost && S.hostConn) S.hostConn.send({type:'PROGRESS',prog:S.myProg,wpm:S.myWpm});
+    if(S.isHost) bcastState();
+
+    // Finished all words?
+    if(S.currentWordIdx >= S.words.length){
+      // Force 100%
+      S.myProg=100;
+      $('pbar').style.width='100%';
+      if(S.players[S.peerId]) S.players[S.peerId].prog=100;
+      renderTrack();
+      setTimeout(()=>finishRace(), 50);
+      return;
+    }
+
+    renderWords();
+    updateStats();
+    return;
   }
-  S.myProg=Math.round(streak/S.text.length*100);
-  $('pbar').style.width=S.myProg+'%';
-  if(S.players[S.peerId]){S.players[S.peerId].prog=S.myProg;S.players[S.peerId].wpm=S.myWpm;}
-  renderTrack();
-  if(!S.isHost&&S.hostConn) S.hostConn.send({type:'PROGRESS',prog:S.myProg,wpm:S.myWpm});
-  if(S.isHost) bcastState();
-  const last=S.typed[S.typed.length-1];
-  if(last&&last!==S.text[S.typed.length-1]){
-    $('typingSec').classList.add('err');
-    setTimeout(()=>$('typingSec').classList.remove('err'),250);
+
+  // Backspace — allow editing current word input
+  if(e.key === 'Backspace'){
+    // Let default handle it; just re-render
+    setTimeout(()=>{
+      S.currentInput = $('tinput').value;
+      renderWords();
+    }, 0);
+    return;
   }
-  if(S.typed===S.text) finishRace();
 });
 
-// ── STATS ──
+$('tinput').addEventListener('input', e => {
+  if(!S.raceOn || S.raceDone || S.isSpec) return;
+  // Prevent spaces from being typed in (already handled by keydown)
+  let val = $('tinput').value.replace(/ /g,'');
+  if($('tinput').value !== val) $('tinput').value = val;
+  S.currentInput = val;
+  renderWords();
+  updateStats();
+});
+
+// ── STATS ─────────────────────────────────────────────────────
 function updateStats(){
   if(!S.startTime||!S.raceOn) return;
   const el=(Date.now()-S.startTime)/1000;
   $('sTim').textContent=Math.floor(el)+'s';
-  const words=S.typed.trim().split(/\s+/).filter(Boolean).length;
-  S.myWpm=el>0?Math.round(words/el*60):0;
+  // WPM based on completed words
+  S.myWpm=el>0?Math.round((S.completedWords/el)*60):0;
   $('sWpm').textContent=S.myWpm;
-  let ok=0;
-  for(let i=0;i<S.typed.length;i++) if(S.typed[i]===S.text[i]) ok++;
-  S.myAcc=S.typed.length>0?Math.round(ok/S.typed.length*100):100;
+  // Accuracy: correct completed words / total completed
+  const correctWords=S.completedWords-S.wrongWords.size;
+  S.myAcc=S.completedWords>0?Math.round(correctWords/S.completedWords*100):100;
   $('sAcc').textContent=S.myAcc+'%';
+  // Position
   const sorted=Object.values(S.players).sort((a,b)=>b.prog-a.prog);
   const rank=sorted.findIndex(p=>p.id===S.peerId)+1;
   $('sPos').textContent=['🥇','🥈','🥉'][rank-1]||'#'+rank;
 }
 
-// ── FINISH ──
+// ── FINISH ────────────────────────────────────────────────────
 function finishRace(){
   if(S.raceDone) return;
   S.raceDone=true;
@@ -890,29 +1244,29 @@ function finishRace(){
   $('tinput').disabled=true;
   $('typingSec').classList.remove('active');
   const el=(Date.now()-S.startTime)/1000;
-  const finalWpm=Math.round(S.text.split(/\s+/).length/el*60);
+  const finalWpm=Math.round(S.words.length/el*60);
   S.myWpm=finalWpm;$('sWpm').textContent=finalWpm;
   toast(`🏁 Selesai! ${finalWpm} WPM`,'gd',4000);
   log(`🏆 <span class="gd">${S.name}</span> selesai! WPM: ${finalWpm}`);
   if(S.isHost){
-    if(S.players[S.peerId]){Object.assign(S.players[S.peerId],{done:true,finishTime:Date.now(),wpm:finalWpm,prog:100});}
-    bcastState(); checkAllDone();
+    if(S.players[S.peerId]) Object.assign(S.players[S.peerId],{done:true,finishTime:Date.now(),wpm:finalWpm,prog:100});
+    bcastState();checkAllDone();
   } else if(S.hostConn){
     S.hostConn.send({type:'FINISHED',finishTime:Date.now(),wpm:finalWpm});
   }
 }
 
-// ── RESULT ──
+// ── RESULT ────────────────────────────────────────────────────
 function showResult(lb){
   $('resultModal').style.display='flex';
   const myRank=(lb||[]).findIndex(p=>p.id===S.peerId)+1||1;
   const medals=['🥇','🥈','🥉'];
   $('resultTitle').textContent=myRank===1?'🏆 ANDA MENANG!':`${medals[myRank-1]||'#'+myRank} HASIL LOMBA`;
-  const el=S.startTime?(Date.now()-S.startTime)/1000:0;
+  const elapsed=S.startTime?(Date.now()-S.startTime)/1000:0;
   $('resultStats').innerHTML=`
     <div class="rstat"><div class="rstat-v" style="color:var(--g)">${S.myWpm}</div><div class="rstat-l">WPM</div></div>
     <div class="rstat"><div class="rstat-v">${S.myAcc}%</div><div class="rstat-l">AKURASI</div></div>
-    <div class="rstat"><div class="rstat-v" style="color:var(--red)">${Math.round(el)}s</div><div class="rstat-l">WAKTU</div></div>
+    <div class="rstat"><div class="rstat-v" style="color:var(--red)">${Math.round(elapsed)}s</div><div class="rstat-l">WAKTU</div></div>
     <div class="rstat"><div class="rstat-v" style="color:var(--purple)">${medals[myRank-1]||'#'+myRank}</div><div class="rstat-l">PERINGKAT</div></div>`;
   const rlb=$('resultLb');rlb.innerHTML='';
   (lb||Object.values(S.players).sort((a,b)=>b.prog-a.prog)).forEach((p,i)=>{
@@ -931,14 +1285,15 @@ $('btnPlayAgain').addEventListener('click',()=>{
   if(S.isHost){
     S.raceStatus='waiting';
     Object.values(S.players).forEach(p=>{p.ready=p.id===S.peerId;p.prog=0;p.wpm=0;p.done=false;p.finishTime=null;});
-    bcastState(); bcastMsg({type:'RESET'});
-    $('btnStart').style.display='block'; renderLobby(); renderTrack();
+    bcastState();bcastMsg({type:'RESET'});
+    $('btnStart').style.display='block';renderLobby();renderTrack();
   }
 });
 $('btnCloseResult').addEventListener('click',()=>{$('resultModal').style.display='none';leaveRoom();});
 
 function resetRaceUI(){
-  S.raceOn=false;S.raceDone=false;S.typed='';S.myProg=0;S.startTime=null;
+  S.raceOn=false;S.raceDone=false;S.words=[];S.currentWordIdx=0;
+  S.currentInput='';S.wrongWords=new Set();S.completedWords=0;S.startTime=null;
   clearInterval(S.timerIv);
   $('tinput').value='';$('tinput').disabled=true;
   $('pbar').style.width='0%';
@@ -954,33 +1309,27 @@ function resetRaceUI(){
 $('btnLeave').addEventListener('click',()=>leaveRoom());
 function leaveRoom(forced=false){
   clearInterval(S.timerIv);
-  if(S.hostConn){try{S.hostConn.close()}catch(e){} S.hostConn=null;}
+  if(S.hostConn){try{S.hostConn.close()}catch(e){}S.hostConn=null;}
   Object.values(S.conns).forEach(c=>{try{c.close()}catch(e){}});
   S.conns={};
-  const wasInRoom=S.isHost||$('raceArea').style.display!=='none';
   S.isHost=false;S.isSpec=false;S.isReady=false;S.raceOn=false;S.raceDone=false;
   S.players={};S.specs={};S.colorMap={};S.raceStatus='waiting';
-  $('raceArea').style.display='none';
-  $('homeSection').style.display='grid';
-  $('specBar').classList.remove('show');
-  $('cdOverlay').classList.remove('show');
+  $('raceArea').style.display='none';$('homeSection').style.display='grid';
+  $('specBar').classList.remove('show');$('cdOverlay').classList.remove('show');
   $('resultModal').style.display='none';
   $('btnReady').style.display='none';$('btnStart').style.display='none';
   $('trackList').innerHTML='';
-  if(!forced&&wasInRoom) toast('Keluar dari room','gd');
+  if(!forced) toast('Keluar dari room','gd');
   log(`👋 <span class="hl">${S.name}</span> keluar dari room`);
 }
 
 function checkUrlRoom(){
   const p=new URLSearchParams(window.location.search);
   const r=p.get('room');
-  if(r&&S.name){
-    $('inpJoinCode').value=r;
-    setTimeout(()=>$('btnJoin').click(),500);
-  }
+  if(r&&S.name){$('inpJoinCode').value=r;setTimeout(()=>$('btnJoin').click(),500);}
 }
 
-// ── INIT ──
+// ── INIT ──────────────────────────────────────────────────────
 load();
 if(S.name){
   $('inpName').value=S.name;$('hdrName').textContent=`${S.avatar} ${S.name}`;
@@ -990,7 +1339,9 @@ if(S.name){
   log(`👋 <span class="hl">${S.name}</span> kembali ke arena`);
 }
 initPeer();
-setInterval(()=>{if(S.raceOn||$('raceArea').style.display!=='none') renderTrack();},600);
+
+// Continuous track render for smooth animation
+setInterval(()=>{if(S.raceOn||$('raceArea').style.display!=='none') renderTrack();},500);
 </script>
 </body>
 </html>
